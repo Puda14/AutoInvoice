@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Phiếu Báo Học Phí</title>
+    <style>
+      body {
+        font-family: "DejaVu Sans", sans-serif;
+        padding: 20px;
+      }
+      .container {
+        border: 1px solid #ccc;
+        padding: 30px;
+      }
+      h1 {
+        text-align: center;
+        color: #4caf50;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 20px;
+      }
+      td,
+      th {
+        border: 1px solid #ddd;
+        padding: 8px;
+        text-align: left;
+      }
+      .total {
+        font-weight: bold;
+        font-size: 1.2em;
+        text-align: right;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>PHIẾU BÁO HỌC PHÍ</h1>
+      <p>
+        <strong>Kính gửi Phụ huynh và học sinh:</strong> {{ student.ho_ten }}
+      </p>
+      <p><strong>Lớp:</strong> {{ student.lop }}</p>
+      <hr />
+      <h3>Chi tiết học phí:</h3>
+      <table>
+        <tr>
+          <th>Nội dung</th>
+          <th>Chi tiết</th>
+        </tr>
+        <tr>
+          <td>Số giờ học trong kỳ</td>
+          <td>{{ student.so_gio_hoc }} giờ</td>
+        </tr>
+        <tr>
+          <td>Đơn giá mỗi giờ</td>
+          <td>{{ "{:,.0f} VNĐ".format(student.don_gia) }}</td>
+        </tr>
+      </table>
+      <p class="total">
+        Tổng cộng: {{ "{:,.0f} VNĐ".format(student.thanh_tien) }}
+      </p>
+      <p>
+        <i>(Bằng chữ: .................................................)</i>
+      </p>
+      <br />
+      <p style="text-align: right"><i>Ngày..... tháng..... năm.....</i></p>
+      <p style="text-align: right; font-weight: bold">Người lập phiếu</p>
+    </div>
+  </body>
+</html>

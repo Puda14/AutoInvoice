@@ -1,0 +1,6 @@
+pandas 
+reportlab
+qrcode
+pillow
+python-docx
+openpyxl
